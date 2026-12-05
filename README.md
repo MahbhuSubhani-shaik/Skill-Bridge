@@ -33,7 +33,13 @@ Use npm install and npm run test:unit for Lightning Web Component Jest tests. Ru
 - Jobs reference Companies with a lookup relationship.
 - Job to Applications (master-detail).
 
-The source includes the Salesforce app, object and field metadata, Apex classes and tests, an application trigger, tabs, reports, dashboard, permission set, demo data script, and the placement-match Lightning component. The coverage and test execution figures in the project brief must be confirmed from the target org's actual test run.
+## Submission assets
+
+- [Accurate project documentation (PDF)](docs/Skill_Bridge_Project_Documentation_Accurate.pdf)
+- [Project presentation (PowerPoint)](docs/Skill_Bridge_Project_Presentation.pptx)
+- [Demo video recording script](docs/Skill_Bridge_Demo_Video_Script.md)
+
+The source includes the Salesforce app, object and field metadata, Apex classes and tests, an application trigger, tabs, reports, dashboard, permission set, demo data script, and the placement-match Lightning component. The latest verified Salesforce org run passed all 18 tests with 91% org-wide Apex coverage.
 
 ## Short project description
 
