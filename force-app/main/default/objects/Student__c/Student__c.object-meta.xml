@@ -5,4 +5,4 @@
   >true</enableReports><enableSearch>true</enableSearch><label
   >Student</label><nameField><label>Student Name</label><type
     >Text</type></nameField><pluralLabel>Students</pluralLabel><sharingModel
-  >ReadWrite</sharingModel></CustomObject>
+  >ControlledByParent</sharingModel></CustomObject>

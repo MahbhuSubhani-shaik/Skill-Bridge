@@ -3,4 +3,4 @@
   >Student__c</fullName><label>Student</label><type
   >MasterDetail</type><referenceTo>Student__c</referenceTo><relationshipLabel
   >Skills</relationshipLabel><relationshipName
-  >Skills</relationshipName><required>true</required></CustomField>
+  >Skills</relationshipName></CustomField>

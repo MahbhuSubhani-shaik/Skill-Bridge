@@ -7,9 +7,8 @@
     ><colSpan>6</colSpan><columnIndex>0</columnIndex><dashboardComponent
       ><autoselectColumnsFromReport
         >false</autoselectColumnsFromReport><chartAxisRange
-        >auto</chartAxisRange><chartSummary><aggregate
-          >Count</aggregate><axisBinding>y</axisBinding><column
-          >COMPANY_NAME__C</column></chartSummary><componentType
+        >auto</chartAxisRange><chartSummary><column
+          >RowCount</column></chartSummary><componentType
         >Bar</componentType><displayUnits>Auto</displayUnits><GroupingColumn
         >COMPANY_NAME__C</GroupingColumn><header
         >Applications by Company</header><report
@@ -21,9 +20,8 @@
       >6</colSpan><columnIndex>6</columnIndex><dashboardComponent
       ><autoselectColumnsFromReport
         >false</autoselectColumnsFromReport><chartAxisRange
-        >auto</chartAxisRange><chartSummary><aggregate
-          >Count</aggregate><axisBinding>y</axisBinding><column
-          >NAME</column></chartSummary><componentType
+        >auto</chartAxisRange><chartSummary><column
+          >RowCount</column></chartSummary><componentType
         >Bar</componentType><displayUnits>Auto</displayUnits><GroupingColumn
         >DEPARTMENT__C</GroupingColumn><header
         >Student Registrations by Department</header><report

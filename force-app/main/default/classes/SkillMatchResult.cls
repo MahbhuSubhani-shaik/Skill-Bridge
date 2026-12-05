@@ -21,6 +21,8 @@ public class SkillMatchResult {
   public Boolean cgpaEligible { get; set; }
   @AuraEnabled
   public Boolean eligible { get; set; }
+  @AuraEnabled
+  public Boolean hasApplied { get; set; }
   public SkillMatchResult(
     Job__c job,
     Decimal percent,
@@ -39,5 +41,6 @@ public class SkillMatchResult {
     missingSkills = missing;
     cgpaEligible = cgpaOk;
     eligible = cgpaOk;
+    hasApplied = false;
   }
 }

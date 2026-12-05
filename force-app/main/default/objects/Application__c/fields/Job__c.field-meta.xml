@@ -3,4 +3,4 @@
   >Job__c</fullName><label>Job</label><type>MasterDetail</type><referenceTo
   >Job__c</referenceTo><relationshipLabel
   >Applications</relationshipLabel><relationshipName
-  >JobApplications</relationshipName><required>true</required></CustomField>
+  >JobApplications</relationshipName></CustomField>

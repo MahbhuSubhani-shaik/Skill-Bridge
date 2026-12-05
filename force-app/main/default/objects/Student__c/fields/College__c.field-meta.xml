@@ -3,4 +3,4 @@
   >College__c</fullName><label>College</label><type
   >MasterDetail</type><referenceTo>College__c</referenceTo><relationshipLabel
   >Students</relationshipLabel><relationshipName
-  >Students</relationshipName><required>true</required></CustomField>
+  >Students</relationshipName></CustomField>

@@ -95,8 +95,6 @@
     >Visible</visibility></tabSettings><tabSettings><tab>Job__c</tab><visibility
     >Visible</visibility></tabSettings><tabSettings><tab
     >Application__c</tab><visibility
-    >Visible</visibility></tabSettings><classAccesses><apexClass
-    >SkillMatchResult</apexClass><enabled
-    >true</enabled></classAccesses><fieldPermissions><editable
+    >Visible</visibility></tabSettings><fieldPermissions><editable
     >false</editable><field>Application__c.Company_Name__c</field><readable
     >true</readable></fieldPermissions></PermissionSet>
