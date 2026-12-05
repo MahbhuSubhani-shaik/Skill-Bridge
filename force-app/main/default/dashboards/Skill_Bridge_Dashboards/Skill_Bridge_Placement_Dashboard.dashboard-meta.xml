@@ -11,7 +11,7 @@
           >RowCount</column></chartSummary><componentType
         >Bar</componentType><displayUnits>Auto</displayUnits><groupingColumn
         >COMPANY_NAME__C</groupingColumn><header
-        >Applications by Company</header><report
+        >Applications by Company</header><textColor>#000000</textColor><report
         >Skill_Bridge_Reports/Skill_Bridge_Application_Tracking</report><showValues
         >true</showValues><sortBy
         >RowValueDescending</sortBy></dashboardComponent><rowIndex
@@ -24,7 +24,8 @@
           >RowCount</column></chartSummary><componentType
         >Bar</componentType><displayUnits>Auto</displayUnits><groupingColumn
         >DEPARTMENT__C</groupingColumn><header
-        >Student Registrations by Department</header><report
+        >Student Registrations by Department</header><textColor
+        >#000000</textColor><report
         >Skill_Bridge_Reports/Skill_Bridge_Student_Registration</report><showValues
         >true</showValues><sortBy
         >RowValueDescending</sortBy></dashboardComponent><rowIndex
