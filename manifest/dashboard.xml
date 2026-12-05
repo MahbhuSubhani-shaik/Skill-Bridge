@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata"><types><members
+    >Skill_Bridge_Dashboards</members><name>DashboardFolder</name></types><types
+  ><members
+    >Skill_Bridge_Dashboards/Skill_Bridge_Placement_Dashboard</members><name
+    >Dashboard</name></types><version>68.0</version></Package>

@@ -6,12 +6,5 @@
     >CustomObject</name></types><types><members>*</members><name
     >CustomTab</name></types><types><members>*</members><name
     >LightningComponentBundle</name></types><types><members
-    >Skill_Bridge_User</members><name>PermissionSet</name></types><types
-  ><members>Skill_Bridge_Reports</members><name
-    >ReportFolder</name></types><types><members
-    >Skill_Bridge_Reports/Skill_Bridge_Application_Tracking</members><members
-    >Skill_Bridge_Reports/Skill_Bridge_Student_Registration</members><name
-    >Report</name></types><types><members>Skill_Bridge_Dashboards</members><name
-    >DashboardFolder</name></types><types><members
-    >Skill_Bridge_Dashboards/Skill_Bridge_Placement_Dashboard</members><name
-    >Dashboard</name></types><version>68.0</version></Package>
+    >Skill_Bridge_User</members><name>PermissionSet</name></types><version
+  >68.0</version></Package>
