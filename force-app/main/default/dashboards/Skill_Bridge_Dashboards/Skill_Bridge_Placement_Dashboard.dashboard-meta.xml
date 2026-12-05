@@ -7,7 +7,7 @@
     ><colSpan>6</colSpan><columnIndex>0</columnIndex><dashboardComponent
       ><autoselectColumnsFromReport
         >false</autoselectColumnsFromReport><chartAxisRange
-        >auto</chartAxisRange><chartSummary><column
+        >auto</chartAxisRange><chartSummary><axisBinding>y</axisBinding><column
           >RowCount</column></chartSummary><componentType
         >Bar</componentType><displayUnits>Auto</displayUnits><groupingColumn
         >COMPANY_NAME__C</groupingColumn><header
@@ -20,7 +20,7 @@
       >6</colSpan><columnIndex>6</columnIndex><dashboardComponent
       ><autoselectColumnsFromReport
         >false</autoselectColumnsFromReport><chartAxisRange
-        >auto</chartAxisRange><chartSummary><column
+        >auto</chartAxisRange><chartSummary><axisBinding>y</axisBinding><column
           >RowCount</column></chartSummary><componentType
         >Bar</componentType><displayUnits>Auto</displayUnits><groupingColumn
         >DEPARTMENT__C</groupingColumn><header

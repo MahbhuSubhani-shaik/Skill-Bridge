@@ -49,8 +49,6 @@
     >true</readable></fieldPermissions><fieldPermissions><editable
     >true</editable><field>Student__c.Student_Fee__c</field><readable
     >true</readable></fieldPermissions><fieldPermissions><editable
-    >true</editable><field>Student__c.College__c</field><readable
-    >true</readable></fieldPermissions><fieldPermissions><editable
     >true</editable><field>Skill__c.Student__c</field><readable
     >true</readable></fieldPermissions><fieldPermissions><editable
     >true</editable><field>Skill__c.Proficiency__c</field><readable
