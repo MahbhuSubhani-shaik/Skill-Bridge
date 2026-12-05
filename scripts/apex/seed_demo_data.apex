@@ -83,22 +83,22 @@ for (Student__c existingStudent : [
 Student__c qualified = existingStudents.get('SB-DEMO-001');
 if (qualified == null) {
   qualified = new Student__c(Roll_Number__c = 'SB-DEMO-001');
+  qualified.College__c = college.Id;
 }
 qualified.Name = 'Asha Rao';
 qualified.Department__c = 'CSE';
 qualified.CGPA__c = 8.20;
 qualified.Student_Fee__c = 45000;
-qualified.College__c = college.Id;
 
 Student__c developing = existingStudents.get('SB-DEMO-002');
 if (developing == null) {
   developing = new Student__c(Roll_Number__c = 'SB-DEMO-002');
+  developing.College__c = college.Id;
 }
 developing.Name = 'Ravi Dev';
 developing.Department__c = 'IT';
 developing.CGPA__c = 6.50;
 developing.Student_Fee__c = 42000;
-developing.College__c = college.Id;
 if (studentFields.containsKey('Branch__c') && branchCanBeSet) {
   qualified.put('Branch__c', qualifiedBranch);
   developing.put('Branch__c', developingBranch);
