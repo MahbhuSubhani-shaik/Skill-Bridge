@@ -18,6 +18,8 @@ private class ApplicationServiceTest {
       CGPA__c = 6.00,
       College__c = c.Id
     );
+    SkillBridgeTestData.setStudentBranch(qualified, 'CSE');
+    SkillBridgeTestData.setStudentBranch(unqualified, 'IT');
     insert new List<Student__c>{ qualified, unqualified };
     insert new List<Skill__c>{
       new Skill__c(Name = 'Java', Student__c = qualified.Id),

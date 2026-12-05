@@ -11,6 +11,7 @@ private class SkillMatchingServiceTest {
       CGPA__c = 8.00,
       College__c = college.Id
     );
+    SkillBridgeTestData.setStudentBranch(student, 'CSE');
     insert student;
     insert new List<Skill__c>{
       new Skill__c(Name = 'Java', Student__c = student.Id),
