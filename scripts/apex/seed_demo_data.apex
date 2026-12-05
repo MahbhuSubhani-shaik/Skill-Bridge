@@ -1,9 +1,20 @@
-College__c college = new College__c(
-  Name = 'Skill Bridge Demo College',
-  City__c = 'Hyderabad',
-  State__c = 'Telangana'
-);
-insert college;
+College__c college;
+List<College__c> colleges = [
+  SELECT Id
+  FROM College__c
+  WHERE Name = 'Skill Bridge Demo College'
+  LIMIT 1
+];
+if (colleges.isEmpty()) {
+  college = new College__c(
+    Name = 'Skill Bridge Demo College',
+    City__c = 'Hyderabad',
+    State__c = 'Telangana'
+  );
+  insert college;
+} else {
+  college = colleges[0];
+}
 
 Object qualifiedBranch = 'CSE';
 Object developingBranch = 'IT';
@@ -20,27 +31,24 @@ if (studentFields.containsKey('Branch__c')) {
     String cseBranch;
     String itBranch;
     for (Schema.PicklistEntry option : branchField.getPicklistValues()) {
-      if (!option.isActive())
+      if (!option.isActive()) {
         continue;
+      }
       String value = option.getValue();
       String normalized = value.toLowerCase();
-      if (firstActiveBranch == null)
+      if (firstActiveBranch == null) {
         firstActiveBranch = value;
-      if (normalized == 'cse' || normalized.contains('computer science'))
+      }
+      if (normalized == 'cse' || normalized.contains('computer science')) {
         cseBranch = value;
-      if (normalized == 'it' || normalized.contains('information technology'))
+      }
+      if (normalized == 'it' || normalized.contains('information technology')) {
         itBranch = value;
+      }
     }
-    if (cseBranch != null)
-      qualifiedBranch = cseBranch;
-    else if (firstActiveBranch != null)
-      qualifiedBranch = firstActiveBranch;
-    if (itBranch != null)
-      developingBranch = itBranch;
-    else if (firstActiveBranch != null)
-      developingBranch = firstActiveBranch;
-    else
-      branchCanBeSet = false;
+    qualifiedBranch = cseBranch != null ? cseBranch : firstActiveBranch;
+    developingBranch = itBranch != null ? itBranch : firstActiveBranch;
+    branchCanBeSet = firstActiveBranch != null;
   } else if (
     branchField.getType() == Schema.DisplayType.String ||
     branchField.getType() == Schema.DisplayType.TextArea
@@ -55,10 +63,6 @@ if (studentFields.containsKey('Branch__c')) {
         'SELECT Id FROM ' + referenceObject + ' LIMIT 1'
       );
       if (branches.isEmpty()) {
-        System.debug(
-          LoggingLevel.ERROR,
-          'Student.Branch__c is a lookup, but no related branch record exists to use for the demo students.'
-        );
         branchCanBeSet = false;
       } else {
         qualifiedBranch = branches[0].get('Id');
@@ -68,29 +72,68 @@ if (studentFields.containsKey('Branch__c')) {
   }
 }
 
-Student__c qualified = new Student__c(
-  Name = 'Asha Rao',
-  Roll_Number__c = 'SB-DEMO-001',
-  Department__c = 'CSE',
-  CGPA__c = 8.20,
-  Student_Fee__c = 45000,
-  College__c = college.Id
-);
-Student__c developing = new Student__c(
-  Name = 'Ravi Dev',
-  Roll_Number__c = 'SB-DEMO-002',
-  Department__c = 'IT',
-  CGPA__c = 6.50,
-  Student_Fee__c = 42000,
-  College__c = college.Id
-);
+Map<String, Student__c> existingStudents = new Map<String, Student__c>();
+for (Student__c existingStudent : [
+  SELECT Id, Roll_Number__c
+  FROM Student__c
+  WHERE Roll_Number__c IN ('SB-DEMO-001', 'SB-DEMO-002')
+]) {
+  existingStudents.put(existingStudent.Roll_Number__c, existingStudent);
+}
+Student__c qualified = existingStudents.get('SB-DEMO-001');
+if (qualified == null) {
+  qualified = new Student__c(Roll_Number__c = 'SB-DEMO-001');
+}
+qualified.Name = 'Asha Rao';
+qualified.Department__c = 'CSE';
+qualified.CGPA__c = 8.20;
+qualified.Student_Fee__c = 45000;
+qualified.College__c = college.Id;
+
+Student__c developing = existingStudents.get('SB-DEMO-002');
+if (developing == null) {
+  developing = new Student__c(Roll_Number__c = 'SB-DEMO-002');
+}
+developing.Name = 'Ravi Dev';
+developing.Department__c = 'IT';
+developing.CGPA__c = 6.50;
+developing.Student_Fee__c = 42000;
+developing.College__c = college.Id;
 if (studentFields.containsKey('Branch__c') && branchCanBeSet) {
   qualified.put('Branch__c', qualifiedBranch);
   developing.put('Branch__c', developingBranch);
 }
-insert new List<Student__c>{ qualified, developing };
 
-insert new List<Skill__c>{
+List<Student__c> studentsToInsert = new List<Student__c>();
+List<Student__c> studentsToUpdate = new List<Student__c>();
+for (Student__c student : new List<Student__c>{ qualified, developing }) {
+  if (student.Id == null) {
+    studentsToInsert.add(student);
+  } else {
+    studentsToUpdate.add(student);
+  }
+}
+if (!studentsToInsert.isEmpty()) {
+  insert studentsToInsert;
+}
+if (!studentsToUpdate.isEmpty()) {
+  update studentsToUpdate;
+}
+
+Map<String, Skill__c> existingSkills = new Map<String, Skill__c>();
+Set<Id> demoStudentIds = new Set<Id>{ qualified.Id, developing.Id };
+for (Skill__c existingSkill : [
+  SELECT Id, Name, Student__c
+  FROM Skill__c
+  WHERE Student__c IN :demoStudentIds
+]) {
+  existingSkills.put(
+    String.valueOf(existingSkill.Student__c) + '|' + existingSkill.Name,
+    existingSkill
+  );
+}
+List<Skill__c> skillsToInsert = new List<Skill__c>();
+List<Skill__c> desiredSkills = new List<Skill__c>{
   new Skill__c(
     Name = 'Java',
     Student__c = qualified.Id,
@@ -117,14 +160,43 @@ insert new List<Skill__c>{
     Proficiency__c = 'Beginner'
   )
 };
+for (Skill__c skill : desiredSkills) {
+  String key = String.valueOf(skill.Student__c) + '|' + skill.Name;
+  if (!existingSkills.containsKey(key)) {
+    skillsToInsert.add(skill);
+  }
+}
+if (!skillsToInsert.isEmpty()) {
+  insert skillsToInsert;
+}
 
-Company__c company = new Company__c(
-  Name = 'Bridge Labs',
-  Industry__c = 'Technology',
-  Location__c = 'Hyderabad'
-);
-insert company;
-insert new List<Job__c>{
+Company__c company;
+List<Company__c> companies = [
+  SELECT Id
+  FROM Company__c
+  WHERE Name = 'Bridge Labs'
+  LIMIT 1
+];
+if (companies.isEmpty()) {
+  company = new Company__c(
+    Name = 'Bridge Labs',
+    Industry__c = 'Technology',
+    Location__c = 'Hyderabad'
+  );
+  insert company;
+} else {
+  company = companies[0];
+}
+
+Map<String, Job__c> existingJobs = new Map<String, Job__c>();
+for (Job__c existingJob : [
+  SELECT Id, Name
+  FROM Job__c
+  WHERE Name IN ('Junior Software Developer', 'Web Development Intern')
+]) {
+  existingJobs.put(existingJob.Name, existingJob);
+}
+List<Job__c> desiredJobs = new List<Job__c>{
   new Job__c(
     Name = 'Junior Software Developer',
     Company__c = company.Id,
@@ -144,4 +216,21 @@ insert new List<Job__c>{
     Status__c = 'Open'
   )
 };
-System.debug('Skill Bridge demo records created.');
+List<Job__c> jobsToInsert = new List<Job__c>();
+List<Job__c> jobsToUpdate = new List<Job__c>();
+for (Job__c job : desiredJobs) {
+  Job__c existingJob = existingJobs.get(job.Name);
+  if (existingJob == null) {
+    jobsToInsert.add(job);
+  } else {
+    job.Id = existingJob.Id;
+    jobsToUpdate.add(job);
+  }
+}
+if (!jobsToInsert.isEmpty()) {
+  insert jobsToInsert;
+}
+if (!jobsToUpdate.isEmpty()) {
+  update jobsToUpdate;
+}
+System.debug('Skill Bridge demo records are ready.');
