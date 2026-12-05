@@ -15,14 +15,14 @@ Skill Bridge is a Salesforce student skill-gap analysis and placement management
 
 ## Setup
 
-1. Install Salesforce CLI and authorize a Salesforce development org with sf org login web.
+1. Install Salesforce CLI and authorize a Salesforce development org with `sf org login web --alias SkillBridge`.
 2. Deploy core metadata with `sf project deploy start --manifest manifest/package.xml --target-org SkillBridge` and wait for success.
 3. Deploy the custom report types with `sf project deploy start --manifest manifest/reportTypes.xml --target-org SkillBridge` and wait for success.
 4. Deploy the reports with `sf project deploy start --manifest manifest/reports.xml --target-org SkillBridge` and wait for success.
 5. Deploy the dashboard with `sf project deploy start --manifest manifest/dashboard.xml --target-org SkillBridge`.
-6. Assign the Skill Bridge User permission set, then add the Skill Bridge Placement Matches component to a Lightning app or Home page in Lightning App Builder.
+6. Assign the permission set with `sf org assign permset --name Skill_Bridge_User --target-org SkillBridge`. Open the **Skill Bridge** app from the App Launcher and use its **Placements** tab.
 7. Load sample records with `sf apex run --file scripts/apex/seed_demo_data.apex --target-org SkillBridge`.
-8. Run Apex tests with `sf apex run test --test-level RunLocalTests --code-coverage --target-org SkillBridge`.
+8. Run Apex tests with `sf apex run test --test-level RunLocalTests --code-coverage --synchronous --target-org SkillBridge`.
 
 Use npm install and npm run test:unit for Lightning Web Component Jest tests. Run npm run lint and npm run prettier:verify for local checks. Apex tests require an authenticated Salesforce org.
 
@@ -30,7 +30,7 @@ Use npm install and npm run test:unit for Lightning Web Component Jest tests. Ru
 
 - College to Students (master-detail); the College roll-up sums Student_Fee__c.
 - Student to Skills and Applications (master-detail).
-- Company to Jobs (master-detail).
+- Jobs reference Companies with a lookup relationship.
 - Job to Applications (master-detail).
 
 The source includes the Salesforce app, object and field metadata, Apex classes and tests, an application trigger, tabs, reports, dashboard, permission set, demo data script, and the placement-match Lightning component. The coverage and test execution figures in the project brief must be confirmed from the target org's actual test run.
