@@ -5,4 +5,5 @@
   >Skill Bridge Placement Matches</masterLabel><description
   >Compare student skills to open jobs and submit eligible applications.</description><targets
   ><target>lightning__AppPage</target><target
-    >lightning__HomePage</target></targets></LightningComponentBundle>
+    >lightning__HomePage</target><target
+    >lightning__Tab</target></targets></LightningComponentBundle>
