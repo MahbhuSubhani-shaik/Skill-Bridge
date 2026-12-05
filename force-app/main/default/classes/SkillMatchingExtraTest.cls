@@ -48,8 +48,7 @@ private class SkillMatchingExtraTest {
       SkillMatchingService.evaluate(student.Id, job.Id).cgpaEligible
     );
 
-    student.CGPA__c = 6;
-    update student;
+    update new Student__c(Id = student.Id, CGPA__c = 6);
     System.assertEquals(
       false,
       SkillMatchingService.evaluate(student.Id, job.Id).cgpaEligible
