@@ -1,23 +1,37 @@
-﻿# SkillBridge
+# Skill Bridge
 
-SkillBridge is a small, responsive skill-sharing marketplace. Browse community offers, search and filter by category, save exchange requests, and post your own skill. Offers and requests persist in your browser with local storage.
+Skill Bridge is a Salesforce student skill-gap analysis and placement management system. It manages colleges, students, skills, companies, jobs, and applications. The matching service compares comma- or semicolon-separated job requirements with a student's skills, calculates a match percentage, and checks the minimum CGPA. The application service prevents duplicate applications and rejects students who do not meet the academic requirement. A before-insert trigger supplies the default application status and applied date.
 
-## Run it locally
+## Features
 
-1. Install Node.js 18 or newer.
-2. Run `npm install` once.
-3. Run `npm start` and open `http://localhost:4173`.
-4. Run `npm test` to check the search and filter behavior.
+- Salesforce custom objects for College, Student, Skill, Company, Job, and Application.
+- A College roll-up summary of student fees.
+- A Lightning component that compares a selected student's skills with open jobs and submits eligible applications.
+- Apex services for normalized skill matching, match percentages, CGPA eligibility, and application validation.
+- An Apex trigger that fills in application status and date when they are blank.
+- Apex unit tests for matching, eligibility, duplicate and invalid applications, closed jobs, and trigger defaults.
+- Two report definitions and a dashboard for application and student-registration tracking.
+- A permission set granting the app's object, field, tab, and Apex access.
 
-The app works without a Salesforce account. Its demo data is stored in the browser and is not shared between people or devices. The Salesforce DX project scaffold remains available under `force-app` for a future org-backed version.
+## Setup
 
-## Project layout
+1. Install Salesforce CLI and authorize a Salesforce development org with sf org login web.
+2. Deploy the metadata with sf project deploy start.
+3. Assign the Skill Bridge User permission set, then add the Skill Bridge Placement Matches component to a Lightning app or Home page in Lightning App Builder.
+4. Load sample records with sf apex run --file scripts/apex/seed_demo_data.apex.
+5. Run Apex tests with sf apex run test --test-level RunLocalTests --code-coverage.
 
-- `web/` — SkillBridge browser app and its tests
-- `scripts/serve.mjs` — small local web server
-- `force-app/` — Salesforce DX package directory
-- `config/` — scratch org definition
+Use npm install and npm run test:unit for Lightning Web Component Jest tests. Run npm run lint and npm run prettier:verify for local checks. Apex tests require an authenticated Salesforce org.
 
-## Salesforce development
+## Data model
 
-The Salesforce DX scaffold requires Salesforce CLI and a development org to deploy. Common commands include `sf org login web`, `sf project deploy start`, and `sf org open`.
+- College to Students (master-detail); the College roll-up sums Student_Fee__c.
+- Student to Skills and Applications (master-detail).
+- Company to Jobs (master-detail).
+- Job to Applications (master-detail).
+
+The source includes the Salesforce app, object and field metadata, Apex classes and tests, an application trigger, tabs, reports, dashboard, permission set, demo data script, and the placement-match Lightning component. The coverage and test execution figures in the project brief must be confirmed from the target org's actual test run.
+
+## Short project description
+
+Skill Bridge - Student Skill-Gap Analysis and Placement Management System. A Salesforce application that compares student skills with job requirements, checks CGPA eligibility, manages applications, and tracks placement activity.

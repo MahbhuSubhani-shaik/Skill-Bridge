@@ -1,0 +1,1 @@
+SELECT Id, Name, Company__r.Name, Required_Skills__c, Minimum_CGPA__c, Location__c, Job_Type__c FROM Job__c WHERE Status__c = 'Open' ORDER BY CreatedDate DESC

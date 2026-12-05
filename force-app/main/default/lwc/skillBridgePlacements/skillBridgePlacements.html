@@ -1,0 +1,107 @@
+<template>
+  <lightning-card
+    title="Skill Bridge Placement Matches"
+    icon-name="standard:job_position"
+  >
+    <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+      <lightning-combobox
+        name="student"
+        label="Select a student"
+        value={selectedStudentId}
+        options={studentOptions}
+        onchange={handleStudentChange}
+        placeholder="Choose a student"
+      ></lightning-combobox>
+      <template if:true={studentsError}
+        ><div class="slds-text-color_error slds-m-top_small">
+          {studentsError}
+        </div></template
+      >
+      <template if:true={loading}
+        ><lightning-spinner
+          alternative-text="Working"
+          size="small"
+        ></lightning-spinner
+      ></template>
+      <template if:true={hasStudent}>
+        <template if:true={matches.length}
+          ><div
+            class="slds-grid slds-wrap slds-gutters_small slds-m-top_medium"
+          >
+            <template for:each={matches} for:item="match"
+              ><div
+                key={match.jobId}
+                class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 slds-m-bottom_small"
+              >
+                <article class="match-card slds-box slds-theme_default">
+                  <div class="slds-grid slds-grid_align-spread slds-wrap">
+                    <div>
+                      <h2 class="slds-text-heading_small">{match.jobTitle}</h2>
+                      <p class="slds-text-color_weak">
+                        {match.companyName} ? {match.location}
+                      </p>
+                    </div>
+                    <span class="match-score"
+                      >{match.skillMatchPercentage}% match</span
+                    >
+                  </div>
+                  <p class="slds-m-top_small">
+                    <strong>Type:</strong> {match.jobType}
+                    <span class="slds-m-left_small"
+                      ><strong>Minimum CGPA:</strong> {match.minimumCgpa}</span
+                    >
+                  </p>
+                  <template if:true={match.cgpaEligible}
+                    ><p class="eligibility eligible slds-m-top_x-small">
+                      Eligible by CGPA
+                    </p></template
+                  ><template if:false={match.cgpaEligible}
+                    ><p class="eligibility ineligible slds-m-top_x-small">
+                      Does not meet CGPA requirement
+                    </p></template
+                  >
+                  <template if:true={match.matchedSkills.length}
+                    ><p class="slds-m-top_small">
+                      <strong>Matched:</strong>
+                      <template for:each={match.matchedSkills} for:item="skill"
+                        ><span key={skill} class="skill-chip matched-chip"
+                          >{skill}</span
+                        ></template
+                      >
+                    </p></template
+                  >
+                  <template if:true={match.missingSkills.length}
+                    ><p class="slds-m-top_x-small">
+                      <strong>To build:</strong>
+                      <template for:each={match.missingSkills} for:item="skill"
+                        ><span key={skill} class="skill-chip missing-chip"
+                          >{skill}</span
+                        ></template
+                      >
+                    </p></template
+                  >
+                  <lightning-button
+                    class="slds-m-top_medium"
+                    label={match.applyLabel}
+                    variant="brand"
+                    data-job-id={match.jobId}
+                    onclick={handleApply}
+                    disabled={match.applyDisabled}
+                  ></lightning-button>
+                </article></div
+            ></template></div
+        ></template>
+        <template if:false={matches.length}
+          ><div class="slds-box slds-theme_shade slds-m-top_medium">
+            No open jobs are available right now.
+          </div></template
+        >
+      </template>
+      <template if:true={matchesError}
+        ><div class="slds-text-color_error slds-m-top_small">
+          {matchesError}
+        </div></template
+      >
+    </div>
+  </lightning-card>
+</template>

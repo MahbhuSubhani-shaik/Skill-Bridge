@@ -1,0 +1,32 @@
+.match-card {
+  height: 100%;
+  border-radius: 0.5rem;
+}
+.match-score {
+  color: #2e844a;
+  font-weight: 700;
+}
+.eligibility {
+  font-weight: 600;
+}
+.eligible {
+  color: #2e844a;
+}
+.ineligible {
+  color: #ba0517;
+}
+.skill-chip {
+  display: inline-block;
+  padding: 0.15rem 0.45rem;
+  border-radius: 1rem;
+  margin: 0.15rem;
+  font-size: 0.75rem;
+}
+.matched-chip {
+  background: #e5f5e8;
+  color: #194e31;
+}
+.missing-chip {
+  background: #fff1df;
+  color: #8e4b10;
+}

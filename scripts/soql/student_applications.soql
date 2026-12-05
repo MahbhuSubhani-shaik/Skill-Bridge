@@ -1,0 +1,1 @@
+SELECT Id, Name, Student__r.Name, Job__r.Name, Status__c, Applied_Date__c, Skill_Match_Percentage__c FROM Application__c ORDER BY Applied_Date__c DESC

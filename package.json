@@ -1,11 +1,11 @@
 {
-  "name": "skillbridge",
+  "name": "skillbridge-salesforce",
   "private": true,
   "version": "1.0.0",
-  "description": "A community skill-sharing marketplace",
+  "description": "Student skill-gap analysis and placement management on Salesforce",
   "scripts": {
-    "lint": "eslint web/*.mjs scripts/serve.mjs",
-    "test": "node --test",
+    "lint": "eslint \"**/{aura,lwc}/**/*.js\"",
+    "test": "npm run test:unit",
     "test:unit": "sfdx-lwc-jest",
     "test:unit:watch": "sfdx-lwc-jest --watch",
     "test:unit:debug": "sfdx-lwc-jest --debug",
@@ -13,8 +13,7 @@
     "prettier": "prettier --write \"**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,xml,yaml,yml}\"",
     "prettier:verify": "prettier --check \"**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,xml,yaml,yml}\"",
     "prepare": "husky || true",
-    "precommit": "lint-staged",
-    "start": "node scripts/serve.mjs"
+    "precommit": "lint-staged"
   },
   "devDependencies": {
     "@lwc/eslint-plugin-lwc": "^3.1.0",
@@ -34,12 +33,6 @@
   "lint-staged": {
     "**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,xml,yaml,yml}": [
       "prettier --write"
-    ],
-    "**/{aura,lwc}/**/*.js": [
-      "eslint"
-    ],
-    "**/lwc/**": [
-      "sfdx-lwc-jest -- --bail --findRelatedTests --passWithNoTests"
     ]
   }
 }
