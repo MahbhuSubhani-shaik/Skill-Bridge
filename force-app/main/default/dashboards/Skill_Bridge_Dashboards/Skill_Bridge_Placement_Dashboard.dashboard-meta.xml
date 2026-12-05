@@ -9,8 +9,8 @@
         >false</autoselectColumnsFromReport><chartAxisRange
         >auto</chartAxisRange><chartSummary><column
           >RowCount</column></chartSummary><componentType
-        >Bar</componentType><displayUnits>Auto</displayUnits><GroupingColumn
-        >COMPANY_NAME__C</GroupingColumn><header
+        >Bar</componentType><displayUnits>Auto</displayUnits><groupingColumn
+        >COMPANY_NAME__C</groupingColumn><header
         >Applications by Company</header><report
         >Skill_Bridge_Reports/Skill_Bridge_Application_Tracking</report><showValues
         >true</showValues><sortBy
@@ -22,8 +22,8 @@
         >false</autoselectColumnsFromReport><chartAxisRange
         >auto</chartAxisRange><chartSummary><column
           >RowCount</column></chartSummary><componentType
-        >Bar</componentType><displayUnits>Auto</displayUnits><GroupingColumn
-        >DEPARTMENT__C</GroupingColumn><header
+        >Bar</componentType><displayUnits>Auto</displayUnits><groupingColumn
+        >DEPARTMENT__C</groupingColumn><header
         >Student Registrations by Department</header><report
         >Skill_Bridge_Reports/Skill_Bridge_Student_Registration</report><showValues
         >true</showValues><sortBy
