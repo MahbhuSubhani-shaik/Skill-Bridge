@@ -10,7 +10,7 @@
         >auto</chartAxisRange><chartSummary><axisBinding>y</axisBinding><column
           >RowCount</column></chartSummary><componentType
         >Bar</componentType><displayUnits>Auto</displayUnits><groupingColumn
-        >COMPANY_NAME__C</groupingColumn><header
+        >Application__c$Company_Name__c</groupingColumn><header
         >Applications by Company</header><report
         >Skill_Bridge_Reports/Skill_Bridge_Application_Tracking</report><showValues
         >true</showValues><sortBy
@@ -23,7 +23,7 @@
         >auto</chartAxisRange><chartSummary><axisBinding>y</axisBinding><column
           >RowCount</column></chartSummary><componentType
         >Bar</componentType><displayUnits>Auto</displayUnits><groupingColumn
-        >DEPARTMENT__C</groupingColumn><header
+        >Student__c$Department__c</groupingColumn><header
         >Student Registrations by Department</header><report
         >Skill_Bridge_Reports/Skill_Bridge_Student_Registration</report><showValues
         >true</showValues><sortBy
