@@ -11,5 +11,5 @@
   >Summary</format><groupingsDown><field>DEPARTMENT__C</field><sortOrder
     >Asc</sortOrder></groupingsDown><name
   >Skill Bridge Student Registration</name><reportType
-  >Student__c</reportType><scope>organization</scope><showDetails
+  >Skill_Bridge_Students__c</reportType><scope>organization</scope><showDetails
   >true</showDetails></Report>

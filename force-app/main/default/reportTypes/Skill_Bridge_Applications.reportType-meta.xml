@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata"><baseObject
+  >Application__c</baseObject><category>other</category><deployed
+  >true</deployed><description
+  >Application records with student, job, status, date, company, and skill-match fields.</description><label
+  >Skill Bridge Applications</label><sections><columns><checkedByDefault
+      >true</checkedByDefault><field>Name</field><table
+      >Application__c</table></columns><columns><checkedByDefault
+      >false</checkedByDefault><field>Student__c</field><table
+      >Application__c</table></columns><columns><checkedByDefault
+      >false</checkedByDefault><field>Job__c</field><table
+      >Application__c</table></columns><columns><checkedByDefault
+      >false</checkedByDefault><field>Company_Name__c</field><table
+      >Application__c</table></columns><columns><checkedByDefault
+      >false</checkedByDefault><field>Status__c</field><table
+      >Application__c</table></columns><columns><checkedByDefault
+      >false</checkedByDefault><field>Applied_Date__c</field><table
+      >Application__c</table></columns><columns><checkedByDefault
+      >false</checkedByDefault><field>Skill_Match_Percentage__c</field><table
+      >Application__c</table></columns><masterLabel
+    >Application Details</masterLabel></sections></ReportType>

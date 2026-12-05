@@ -10,5 +10,5 @@
   >Summary</format><groupingsDown><field>COMPANY_NAME__C</field><sortOrder
     >Asc</sortOrder></groupingsDown><name
   >Skill Bridge Application Tracking</name><reportType
-  >Application__c</reportType><scope>organization</scope><showDetails
-  >true</showDetails></Report>
+  >Skill_Bridge_Applications__c</reportType><scope
+  >organization</scope><showDetails>true</showDetails></Report>
