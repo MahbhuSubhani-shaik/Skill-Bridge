@@ -16,10 +16,12 @@ Skill Bridge is a Salesforce student skill-gap analysis and placement management
 ## Setup
 
 1. Install Salesforce CLI and authorize a Salesforce development org with sf org login web.
-2. Deploy the metadata with sf project deploy start.
-3. Assign the Skill Bridge User permission set, then add the Skill Bridge Placement Matches component to a Lightning app or Home page in Lightning App Builder.
-4. Load sample records with sf apex run --file scripts/apex/seed_demo_data.apex.
-5. Run Apex tests with sf apex run test --test-level RunLocalTests --code-coverage.
+2. Deploy core metadata with `sf project deploy start --manifest manifest/package.xml --target-org SkillBridge` and wait for success.
+3. Deploy the reports with `sf project deploy start --manifest manifest/reports.xml --target-org SkillBridge` and wait for success.
+4. Deploy the dashboard with `sf project deploy start --manifest manifest/dashboard.xml --target-org SkillBridge`.
+5. Assign the Skill Bridge User permission set, then add the Skill Bridge Placement Matches component to a Lightning app or Home page in Lightning App Builder.
+6. Load sample records with `sf apex run --file scripts/apex/seed_demo_data.apex --target-org SkillBridge`.
+7. Run Apex tests with `sf apex run test --test-level RunLocalTests --code-coverage --target-org SkillBridge`.
 
 Use npm install and npm run test:unit for Lightning Web Component Jest tests. Run npm run lint and npm run prettier:verify for local checks. Apex tests require an authenticated Salesforce org.
 
