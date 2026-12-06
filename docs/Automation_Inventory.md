@@ -1,0 +1,16 @@
+# Skill Bridge automation inventory
+
+| Automation                       | Type                               | Trigger / entry                                          | Action                                                             | Verification                                                                     |
+| -------------------------------- | ---------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
+| Application defaults             | Before-save, record-triggered Flow | New Application; default Status or Applied Date is blank | Set Status to Applied and Applied Date to today only when blank    | Deployed as `Skill_Bridge_Application_Automation`; covered by Application tests. |
+| Student CGPA range               | Validation Rule                    | Student insert/update                                    | Reject CGPA below zero or above ten                                | `SkillBridgeValidationRulesTest.rejectsCgpaOutsideScale` passed.                 |
+| Job minimum CGPA range           | Validation Rule                    | Job insert/update                                        | Reject minimum CGPA outside zero to ten                            | Source rule deployed; full Apex suite passed.                                    |
+| Open job completeness            | Validation Rule                    | Job is Open                                              | Require Company and Required Skills                                | `SkillBridgeValidationRulesTest.rejectsOpenJobWithoutCompanyOrSkills` passed.    |
+| Application match-score range    | Validation Rule                    | Application insert/update                                | Reject match score outside valid Percent range                     | `SkillBridgeValidationRulesTest.rejectsMatchPercentageAboveOneHundred` passed.   |
+| Application status/date fallback | Apex trigger handler               | Before insert                                            | Set default status/date only if still blank after before-save Flow | `ApplicationTriggerHandlerTest` passed.                                          |
+| Application submission           | Invocable Apex                     | Flow action                                              | Validate and submit an eligible application                        | `ApplyForJobFlowActionTest` passed.                                              |
+| Score refresh                    | Queueable Apex + invocable action  | Explicit Flow action                                     | Recalculate missing application scores asynchronously              | `RefreshApplicationScoresQueueableTest` passed.                                  |
+
+## Remaining declarative automation rubric items
+
+The following are **not implemented**: a Screen Flow for a user-driven task, a Scheduled Flow, a Scheduled Path, an Approval Process with manager and executive thresholds, and user-facing notifications. Do not claim these from the existing before-save flow or the invocable Apex actions. Add each in Salesforce Flow/Setup, test its entry criteria and failure path, and then retrieve its metadata into this repository.

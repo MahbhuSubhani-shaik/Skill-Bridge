@@ -138,6 +138,8 @@ Company and Job each have a unique External ID field for repeatable upsert. A co
 
 The latest synchronous `RunLocalTests` run completed on 6 December 2026: **27/27 tests passed**, **91% org-wide Apex coverage** (run `707ak00002HT6AW`). The three validation-rule tests also passed individually after their rule and test corrections. Earlier reported checks include one passing LWC Jest test and ESLint. Re-run local checks and save dated output after final deployment so the evidence matches the final commit and target org.
 
+Supporting artifacts: [Security Access Matrix](Security_Access_Matrix.md), [Automation Inventory](Automation_Inventory.md), [Apex/LWC Architecture](Apex_LWC_Architecture.md), [UAT Test Plan](UAT_Test_Plan.md), [Data Import Guide](Data_Import_Guide.md), and [Deployment Evidence](Deployment_Evidence.md). The matrix and inventory explicitly mark incomplete work instead of treating a design document as proof of a deployed feature.
+
 The core metadata, report types, reports, dashboard, four optional lookup fields, Job record types, compact layouts, six page layouts, active Job Path, and Dynamic Forms Job record page were deployed to the `SkillBridge` org. The Job record page is assigned through the `Job__c` object metadata. The permission set was assigned and updated. Read-only SOQL confirmed the four new lookup fields exist, but the sample values queried are null. The active Salesforce user has the Salesforce licence selected for the persona setup, and the org has one Salesforce and four Salesforce Platform licences available in the last licence query. The sample-data seed script required repair in the live org; use it only after checking existing data and required fields.
 
 ## Demo outline
