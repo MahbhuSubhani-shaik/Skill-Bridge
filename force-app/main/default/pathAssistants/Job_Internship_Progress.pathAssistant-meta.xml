@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+  <active>true</active>
+  <entityName>Job__c</entityName>
+  <fieldName>Status__c</fieldName>
+  <masterLabel>Job Opening Progress</masterLabel>
+  <pathAssistantSteps>
+    <fieldNames>Company__c</fieldNames>
+    <fieldNames>Job_Type__c</fieldNames>
+    <fieldNames>Required_Skills__c</fieldNames>
+    <info
+    >Confirm the role details and hiring requirements before making the job visible to students.</info>
+    <picklistValueName>Draft</picklistValueName>
+  </pathAssistantSteps>
+  <pathAssistantSteps>
+    <fieldNames>Company__c</fieldNames>
+    <fieldNames>Job_Type__c</fieldNames>
+    <fieldNames>Minimum_CGPA__c</fieldNames>
+    <info
+    >Keep this role open while applications are being accepted and reviewed.</info>
+    <picklistValueName>Open</picklistValueName>
+  </pathAssistantSteps>
+  <pathAssistantSteps>
+    <fieldNames>Company__c</fieldNames>
+    <fieldNames>Job_Type__c</fieldNames>
+    <info
+    >Close the role when hiring is complete or applications are no longer accepted.</info>
+    <picklistValueName>Closed</picklistValueName>
+  </pathAssistantSteps>
+  <recordTypeName>Internship</recordTypeName>
+</PathAssistant>

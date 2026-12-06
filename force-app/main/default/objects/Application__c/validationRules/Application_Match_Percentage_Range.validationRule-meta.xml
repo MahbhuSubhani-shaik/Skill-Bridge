@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+  <fullName>Application_Match_Percentage_Range</fullName>
+  <active>true</active>
+  <errorConditionFormula
+  >AND(NOT(ISBLANK(Skill_Match_Percentage__c)), OR(Skill_Match_Percentage__c &lt; 0, Skill_Match_Percentage__c &gt; 1))</errorConditionFormula>
+  <errorMessage>Skill match percentage must be between 0 and 100.</errorMessage>
+</ValidationRule>

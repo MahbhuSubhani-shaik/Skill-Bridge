@@ -13,22 +13,31 @@
         placeholder="Choose a student"
       ></lightning-combobox>
       <template if:true={studentsError}
-        ><div class="slds-text-color_error slds-m-top_small">
+        ><div class="slds-text-color_error slds-m-top_small" role="alert">
           {studentsError}
         </div></template
       >
-      <template if:true={loading}
+      <template if:true={showSpinner}
         ><lightning-spinner
-          alternative-text="Working"
+          alternative-text="Loading students or job matches"
           size="small"
         ></lightning-spinner
       ></template>
       <template if:true={hasStudent}>
-        <template if:true={matches.length}
+        <div class="slds-m-top_medium filter-row">
+          <lightning-combobox
+            name="jobType"
+            label="Filter by job type"
+            value={selectedJobType}
+            options={jobTypeOptions}
+            onchange={handleJobTypeChange}
+          ></lightning-combobox>
+        </div>
+        <template if:true={hasVisibleMatches}
           ><div
             class="slds-grid slds-wrap slds-gutters_small slds-m-top_medium"
           >
-            <template for:each={matches} for:item="match"
+            <template for:each={visibleMatches} for:item="match"
               ><div
                 key={match.jobId}
                 class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 slds-m-bottom_small"
@@ -38,7 +47,7 @@
                     <div>
                       <h2 class="slds-text-heading_small">{match.jobTitle}</h2>
                       <p class="slds-text-color_weak">
-                        {match.companyName} ? {match.location}
+                        {match.companyName} • {match.location}
                       </p>
                     </div>
                     <span class="match-score"
@@ -91,14 +100,15 @@
                 </article></div
             ></template></div
         ></template>
-        <template if:false={matches.length}
+        <template if:true={showNoMatches}
           ><div class="slds-box slds-theme_shade slds-m-top_medium">
-            No open jobs are available right now.
+            No open jobs match this filter. Choose another job type or check
+            again later.
           </div></template
         >
       </template>
       <template if:true={matchesError}
-        ><div class="slds-text-color_error slds-m-top_small">
+        ><div class="slds-text-color_error slds-m-top_small" role="alert">
           {matchesError}
         </div></template
       >

@@ -6,5 +6,12 @@
     >CustomObject</name></types><types><members>*</members><name
     >CustomTab</name></types><types><members>*</members><name
     >LightningComponentBundle</name></types><types><members
-    >Skill_Bridge_User</members><name>PermissionSet</name></types><version
-  >68.0</version></Package>
+    >Skill_Bridge_User</members><name>PermissionSet</name></types><types
+  ><members>*</members><name>Layout</name></types><types><members
+    >*</members><name>CompactLayout</name></types><types><members
+    >*</members><name>RecordType</name></types><types><members>*</members><name
+    >PathAssistant</name></types><types><members>*</members><name
+    >FlexiPage</name></types><types><members>PathAssistant</members><name
+    >Settings</name></types><types><members>*</members><name
+    >Flow</name></types><types><members>*</members><name
+    >CustomMetadata</name></types><version>68.0</version></Package>

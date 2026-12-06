@@ -1,4 +1,7 @@
 public with sharing class SkillMatchingService {
+  private static final Integer DEFAULT_MAXIMUM_JOB_RESULTS = 200;
+  private static final Decimal DEFAULT_MINIMUM_MATCH_PERCENTAGE = 0;
+
   @AuraEnabled(cacheable=true)
   public static List<SkillMatchResult> getJobMatches(Id studentId) {
     if (studentId == null)
@@ -22,7 +25,7 @@ public with sharing class SkillMatchingService {
       FROM Job__c
       WHERE Status__c = 'Open'
       ORDER BY CreatedDate DESC
-      LIMIT 200
+      LIMIT :getMaximumJobResults()
     ];
     Set<Id> jobIds = new Map<Id, Job__c>(jobs).keySet();
     Set<Id> appliedJobIds = new Set<Id>();
@@ -36,7 +39,10 @@ public with sharing class SkillMatchingService {
     for (Job__c job : jobs) {
       SkillMatchResult match = evaluate(student, job);
       match.hasApplied = appliedJobIds.contains(job.Id);
-      match.eligible = match.cgpaEligible && !match.hasApplied;
+      match.eligible =
+        match.cgpaEligible &&
+        match.skillMatchPercentage >= getMinimumMatchPercentage() &&
+        !match.hasApplied;
       result.add(match);
     }
     return result;
@@ -65,8 +71,33 @@ public with sharing class SkillMatchingService {
       WHERE Id = :jobId
       LIMIT 1
     ];
-    return evaluate(student, job);
+    SkillMatchResult result = evaluate(student, job);
+    result.eligible =
+      result.cgpaEligible &&
+      result.skillMatchPercentage >= getMinimumMatchPercentage();
+    return result;
   }
+
+  private static Skill_Matching_Policy__mdt getPolicy() {
+    return Skill_Matching_Policy__mdt.getInstance('Default');
+  }
+
+  private static Integer getMaximumJobResults() {
+    Skill_Matching_Policy__mdt policy = getPolicy();
+    if (policy == null || policy.Maximum_Job_Results__c == null) {
+      return DEFAULT_MAXIMUM_JOB_RESULTS;
+    }
+    return Math.max(1, Math.min(200, policy.Maximum_Job_Results__c.intValue()));
+  }
+
+  private static Decimal getMinimumMatchPercentage() {
+    Skill_Matching_Policy__mdt policy = getPolicy();
+    return policy == null ||
+      policy.Minimum_Eligible_Match__c == null
+      ? DEFAULT_MINIMUM_MATCH_PERCENTAGE
+      : policy.Minimum_Eligible_Match__c;
+  }
+
   private static SkillMatchResult evaluate(Student__c student, Job__c job) {
     Map<String, String> required = new Map<String, String>();
     if (!String.isBlank(job.Required_Skills__c))

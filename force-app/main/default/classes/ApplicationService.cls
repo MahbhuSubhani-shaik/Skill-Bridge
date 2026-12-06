@@ -47,9 +47,9 @@ public with sharing class ApplicationService {
         'This student has already applied for this job.'
       );
     SkillMatchResult match = SkillMatchingService.evaluate(studentId, jobId);
-    if (!match.cgpaEligible)
+    if (!match.eligible)
       throw new AuraHandledException(
-        'The student does not meet the minimum CGPA for this job.'
+        'The student does not meet this job\'s CGPA or skill-match requirements.'
       );
     Application__c application = new Application__c(
       Student__c = studentId,
