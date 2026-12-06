@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Role xmlns="http://soap.sforce.com/2006/04/metadata">
+  <description
+  >Placement manager who reviews applications and team work.</description>
+  <name>Skill Bridge Placement Manager</name>
+  <parentRole>SkillBridge_Regional_Placement_Manager</parentRole>
+</Role>

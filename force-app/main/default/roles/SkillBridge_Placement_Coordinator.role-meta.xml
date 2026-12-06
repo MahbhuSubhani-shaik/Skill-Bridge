@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Role xmlns="http://soap.sforce.com/2006/04/metadata">
+  <description
+  >Placement coordinator and specialist users sit below the placement manager.</description>
+  <name>Skill Bridge Placement Coordinator</name>
+  <parentRole>SkillBridge_Placement_Manager</parentRole>
+</Role>

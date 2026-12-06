@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+  <description
+  >Core placement permissions for Skill Bridge team members.</description>
+  <label>Skill Bridge Placement Core</label>
+  <permissionSets>Skill_Bridge_User</permissionSets>
+</PermissionSetGroup>
