@@ -25,4 +25,16 @@
     >Skill_Bridge_Student_Access</members><members
     >Skill_Bridge_Employer_Access</members><name
     >PermissionSetGroup</name></types><types><members>*</members><name
-    >SharingRules</name></types><version>68.0</version></Package>
+    >SharingRules</name></types><types><members
+    >Skill_Bridge_Dashboards</members><name>DashboardFolder</name></types><types
+  ><members
+    >Skill_Bridge_Dashboards/Skill_Bridge_Placement_Dashboard</members><name
+    >Dashboard</name></types><types><members>Skill_Bridge_Reports</members><name
+    >ReportFolder</name></types><types><members
+    >Skill_Bridge_Reports/Skill_Bridge_Application_Tracking</members><members
+    >Skill_Bridge_Reports/Skill_Bridge_Student_Registration</members><members
+    >Skill_Bridge_Reports/Skill_Bridge_Student_Year_Matrix</members><name
+    >Report</name></types><types><members
+    >Skill_Bridge_Applications</members><members
+    >Skill_Bridge_Students</members><name>ReportType</name></types><version
+  >68.0</version></Package>

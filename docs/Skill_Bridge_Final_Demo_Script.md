@@ -64,7 +64,7 @@
 
 **Show:** Skill Bridge Application Tracking, Skill Bridge Student Registration, then the two-chart Placement Dashboard.
 
-**Say:** “The application report groups applications by company and includes student, job, status, applied date, and match score. The student report groups registrations by department. The dashboard summarizes application counts by company and student registrations by department. These two deployed reports and charts are useful for the current demo data. Matrix and joined reports, dashboard filters/KPIs, and scheduled report subscriptions still need to be added if they are required by the assigned SkillWallet rubric.”
+**Say:** “The application report groups applications by company and includes student, job, status, applied date, and match score. The student report groups registrations by department, and a matrix report compares registration counts by department and graduation year. The dashboard summarizes application counts by company and student registrations by department. These reports and charts are useful for the current demo data. A joined report, dashboard filters/KPIs, and scheduled report subscriptions still need to be added if required by the assigned SkillWallet rubric.”
 
 ## 14:00–15:30 — Security and UAT status
 

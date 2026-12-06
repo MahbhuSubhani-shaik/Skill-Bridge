@@ -4,4 +4,6 @@
   ><members
     >Skill_Bridge_Reports/Skill_Bridge_Application_Tracking</members><members
     >Skill_Bridge_Reports/Skill_Bridge_Student_Registration</members><name
+    >Report</name></types><types><members
+    >Skill_Bridge_Reports/Skill_Bridge_Student_Year_Matrix</members><name
     >Report</name></types><version>68.0</version></Package>
