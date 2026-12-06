@@ -9,4 +9,4 @@
   >true</enableReports><enableSearch>true</enableSearch><label
   >Job</label><nameField><label>Job Title</label><type
     >Text</type></nameField><pluralLabel>Jobs</pluralLabel><sharingModel
-  >ReadWrite</sharingModel></CustomObject>
+  >Private</sharingModel></CustomObject>

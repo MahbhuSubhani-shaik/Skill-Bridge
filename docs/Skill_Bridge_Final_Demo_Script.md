@@ -70,7 +70,7 @@
 
 **Show:** Security access matrix and UAT checklist.
 
-**Say:** “The current project permission set grants the owner access to the app and core objects. Student, Skill, and Application use Controlled by Parent sharing. The project does not yet have the complete specialist/reviewer permission sets, test users, role hierarchy, public-group membership, region-based sharing, or approval limits. The security matrix and UAT plan list those checks explicitly. I will mark them complete in the submission only after testing each persona with the expected allow and deny cases.”
+**Say:** “Student, Skill, and Application use Controlled by Parent sharing. Company and Job use private organization-wide defaults with criteria-based access for the deployed project groups. The role hierarchy and coordinator, student specialist, employer specialist, and reviewer permission sets are deployed. I still need to assign approved test users to non-admin profiles and permission sets, then verify both allowed and denied access for each persona. Region-specific access and approval limits also remain to be configured.”
 
 ## 15:30–16:30 — Repository, deployment, and close
 

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+  <sharingCriteriaRules>
+    <fullName>Companies_to_Placement_Coordinators</fullName>
+    <accessLevel>Read</accessLevel>
+    <booleanFilter>1 OR 2 OR 3 OR 4 OR 5 OR 6</booleanFilter>
+    <criteriaItems><field>Industry__c</field><operation>equals</operation><value
+      >Technology</value></criteriaItems>
+    <criteriaItems><field>Industry__c</field><operation>equals</operation><value
+      >Finance</value></criteriaItems>
+    <criteriaItems><field>Industry__c</field><operation>equals</operation><value
+      >Healthcare</value></criteriaItems>
+    <criteriaItems><field>Industry__c</field><operation>equals</operation><value
+      >Education</value></criteriaItems>
+    <criteriaItems><field>Industry__c</field><operation>equals</operation><value
+      >Manufacturing</value></criteriaItems>
+    <criteriaItems><field>Industry__c</field><operation>equals</operation><value
+      >Other</value></criteriaItems>
+    <description
+    >Share categorized companies with placement staff and their management chain.</description>
+    <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    <label>Companies to Placement Coordinators</label>
+    <sharedTo><group>Skill_Bridge_Coordinators</group></sharedTo>
+  </sharingCriteriaRules>
+  <sharingCriteriaRules>
+    <fullName>Companies_to_Employer_Specialists</fullName>
+    <accessLevel>Edit</accessLevel>
+    <booleanFilter>1 OR 2 OR 3 OR 4 OR 5 OR 6</booleanFilter>
+    <criteriaItems><field>Industry__c</field><operation>equals</operation><value
+      >Technology</value></criteriaItems>
+    <criteriaItems><field>Industry__c</field><operation>equals</operation><value
+      >Finance</value></criteriaItems>
+    <criteriaItems><field>Industry__c</field><operation>equals</operation><value
+      >Healthcare</value></criteriaItems>
+    <criteriaItems><field>Industry__c</field><operation>equals</operation><value
+      >Education</value></criteriaItems>
+    <criteriaItems><field>Industry__c</field><operation>equals</operation><value
+      >Manufacturing</value></criteriaItems>
+    <criteriaItems><field>Industry__c</field><operation>equals</operation><value
+      >Other</value></criteriaItems>
+    <description
+    >Employer/job specialists maintain company records.</description>
+    <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    <label>Companies to Employer Specialists</label>
+    <sharedTo><group>Skill_Bridge_Employer_Specialists</group></sharedTo>
+  </sharingCriteriaRules>
+  <sharingCriteriaRules>
+    <fullName>Companies_to_Student_Specialists</fullName>
+    <accessLevel>Read</accessLevel>
+    <booleanFilter>1 OR 2 OR 3 OR 4 OR 5 OR 6</booleanFilter>
+    <criteriaItems><field>Industry__c</field><operation>equals</operation><value
+      >Technology</value></criteriaItems>
+    <criteriaItems><field>Industry__c</field><operation>equals</operation><value
+      >Finance</value></criteriaItems>
+    <criteriaItems><field>Industry__c</field><operation>equals</operation><value
+      >Healthcare</value></criteriaItems>
+    <criteriaItems><field>Industry__c</field><operation>equals</operation><value
+      >Education</value></criteriaItems>
+    <criteriaItems><field>Industry__c</field><operation>equals</operation><value
+      >Manufacturing</value></criteriaItems>
+    <criteriaItems><field>Industry__c</field><operation>equals</operation><value
+      >Other</value></criteriaItems>
+    <description
+    >Student specialists can view employer names for job matching.</description>
+    <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    <label>Companies to Student Specialists</label>
+    <sharedTo><group>Skill_Bridge_Student_Specialists</group></sharedTo>
+  </sharingCriteriaRules>
+</SharingRules>

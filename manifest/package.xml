@@ -6,7 +6,9 @@
     >CustomObject</name></types><types><members>*</members><name
     >CustomTab</name></types><types><members>*</members><name
     >LightningComponentBundle</name></types><types><members
-    >Skill_Bridge_User</members><members>Skill_Bridge_Reviewer</members><name
+    >Skill_Bridge_User</members><members>Skill_Bridge_Reviewer</members><members
+    >Skill_Bridge_Student_Specialist</members><members
+    >Skill_Bridge_Employer_Specialist</members><name
     >PermissionSet</name></types><types><members>*</members><name
     >Layout</name></types><types><members>*</members><name
     >CompactLayout</name></types><types><members>*</members><name
@@ -19,5 +21,8 @@
     >Role</name></types><types><members>*</members><name
     >Group</name></types><types><members
     >Skill_Bridge_Placement_Core</members><members
-    >Skill_Bridge_Read_Only</members><name
-    >PermissionSetGroup</name></types><version>68.0</version></Package>
+    >Skill_Bridge_Read_Only</members><members
+    >Skill_Bridge_Student_Access</members><members
+    >Skill_Bridge_Employer_Access</members><name
+    >PermissionSetGroup</name></types><types><members>*</members><name
+    >SharingRules</name></types><version>68.0</version></Package>

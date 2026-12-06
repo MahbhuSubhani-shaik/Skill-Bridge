@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+  <description
+  >Company and job record access for the employer specialist persona.</description>
+  <label>Skill Bridge Employer Access</label>
+  <permissionSets>Skill_Bridge_Employer_Specialist</permissionSets>
+</PermissionSetGroup>

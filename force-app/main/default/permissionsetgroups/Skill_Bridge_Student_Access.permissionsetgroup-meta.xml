@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+  <description
+  >College, student, and skill record access for the student specialist persona.</description>
+  <label>Skill Bridge Student Access</label>
+  <permissionSets>Skill_Bridge_Student_Specialist</permissionSets>
+</PermissionSetGroup>

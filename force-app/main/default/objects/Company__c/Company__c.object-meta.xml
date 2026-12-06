@@ -8,4 +8,4 @@
   >true</enableReports><enableSearch>true</enableSearch><label
   >Company</label><nameField><label>Company Name</label><type
     >Text</type></nameField><pluralLabel>Companies</pluralLabel><sharingModel
-  >ReadWrite</sharingModel></CustomObject>
+  >Private</sharingModel></CustomObject>
