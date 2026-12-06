@@ -1,81 +1,116 @@
-# Skill Bridge final demo recording script
+# Skill Bridge 15-minute demo script
 
-**Target runtime:** 15–18 minutes. Speak at a steady pace and pause while each screen loads. This script describes the implementation verified on 6 December 2026; it deliberately calls out features that still need setup instead of claiming they are live.
+Read the spoken paragraphs while showing the listed screen. The timings include short pauses for navigation and loading. Speak slowly and let the reviewer see each screen. Use demo records only and hide student email, phone, and account details.
 
-## Recording checklist
+## Before recording
 
-- Use the Skill Bridge Developer Edition org, not personal records. Close unrelated tabs and hide email addresses/usernames.
-- Prepare one student with known skills, one eligible open job, one ineligible job, and one existing application. Confirm there is one new eligible pair before recording.
-- Open the application and student reports, dashboard, Job record page, Flow Builder, Apex class list, and project repo before starting.
-- Start microphone recording and do a short audio check. Record a single sample playback and confirm narration is audible.
-- Do not expose org credentials, access tokens, or private student contact information.
+- Open the Skill Bridge Salesforce app, Placements tab, one demo Student, one Open Job, Application Tracking report, Student Registration report, Student Year Matrix report, Placement Dashboard, this repository, and deployment evidence.
+- Confirm the demo student has at least one skill that matches the chosen job. Check that the student/job pair does not already have an Application if you plan to submit one.
+- Close unrelated browser tabs and turn on Do Not Disturb. Do a short audio recording and play it back before starting.
+- Do not show passwords, tokens, private student contact information, or another person's email address.
 
-## 0:00–1:30 — Introduction and business problem
+## 0:00-1:00 | Introduction
 
-**Show:** Skill Bridge app home or the Placements tab.
+**Show:** Skill Bridge app home or Placements tab.
 
-**Say:** “Hello, this is Skill Bridge, a Salesforce student skill-gap analysis and placement management system. Colleges and placement teams often track students, skills, vacancies, and applications in separate spreadsheets and messages. That makes it harder to compare skills consistently, prevent duplicate applications, keep application dates current, and report progress by company or department. Skill Bridge puts those records into one Salesforce workspace and calculates how well a student's recorded skills match an open job. I’ll show the data model, matching and application flow, reports, deployment evidence, and the remaining acceptance checks.”
+**Say:**
 
-## 1:30–3:00 — Personas and org setup
+"Hello, my project is Skill Bridge, a student skill matching and placement tracking application built on Salesforce. Colleges and placement teams often manage student skills, employer vacancies, and applications in separate spreadsheets. That makes it difficult to compare students consistently, understand who qualifies for a role, and keep application information current. Skill Bridge brings those records into one workspace. It compares a student's recorded skills with a job's requirements, checks the job's minimum CGPA, and gives placement staff reports for reviewing activity. I will walk through the data model, a job and student example, matching and application behavior, the reports and dashboard, security design, and deployment evidence. I will also be clear about the items that still need user acceptance work."
 
-**Show:** Project documentation persona table and Salesforce Setup licence counts (hide user email addresses).
+## 1:00-2:30 | Problem and workflow
 
-**Say:** “The project defines a coordinator, placement manager, regional manager, read-only reviewer, executive approver, student specialist, and employer specialist. Developer Edition licence limits mean the manager roles are intended to be demonstrated by Test User A with role and permission changes; Test Users B and C are intended to be Salesforce Platform specialists. In this org the project permission set is assigned to the owner. The separate test users and the full multi-tier role/sharing setup are still acceptance work, so I will not claim those personas are already verified.”
+**Show:** The project presentation or the overview section of the documentation.
 
-## 3:00–4:45 — Data model and app configuration
+**Say:**
 
-**Show:** ERD in `Skill_Bridge_Project_Documentation.md`, then the Skill Bridge tabs; open a Job record.
+"The main users are placement coordinators, college and student specialists, employer and job specialists, managers, and reviewers. The basic workflow starts with a college and its students. Student skill records describe what each student knows. Employers and their jobs describe the roles available and the skills required. The placement page compares one student with open roles. When the student meets the academic eligibility rule, the user can submit an application. The application then appears in Salesforce with a status, applied date, and match percentage. Placement staff can review individual records and use reports to understand activity across companies and departments."
 
-**Say:** “The core model has six custom objects: College, Student, Skill, Company, Job, and Application. Application is the junction between Student and Job. College-to-Student, Student-to-Skill, Student-to-Application, and Job-to-Application are master-detail relationships. The model also uses lookups to standard Account, Contact, and User records. We have job record types, page and compact layouts, a Job Status Path, and a Dynamic Forms Job record page. The app organizes the daily placement work under one navigation.”
+"This is a project demonstration with sample records. It is not connected to an external employer system, and the dashboard numbers depend on the records currently in this development org."
 
-**Show:** Job record type, Path, and Dynamic Forms layout in Lightning.
+## 2:30-4:00 | Data model and app
 
-**Say:** “The Path tracks a Job from Draft to Open to Closed. The page highlights the important job details and actions. This section should be recorded in Lightning so the reviewer can see the assigned page and active Path, not just the metadata files.”
+**Show:** ERD, then the Skill Bridge app navigation.
 
-## 4:45–6:15 — Clean data and upsert
+**Say:**
 
-**Show:** `docs/Data_Import_Guide.md`, the Company CSV template, then a SOQL query of `Integration_Key__c`.
+"The core data model has six custom objects: College, Student, Skill, Company, Job, and Application. A college can have many students. A student can have multiple skill records and applications. A job belongs to a company, and applications connect students to jobs. College, Student, Skill, and Application use master-detail relationships in the areas that need parent-controlled ownership and roll-up behavior. Company and Job use a lookup relationship so a job can refer to its employer."
 
-**Say:** “Company and Job have unique External ID keys for repeatable upsert. I loaded a one-row Company CSV through Bulk API and verified the inserted row by querying its key. The guide also documents Data Loader and import hygiene: back up first, normalize restricted picklists, remove duplicate keys, and inspect success and failure files. Matching and duplicate rules remain to be configured, so the upsert key is the current duplicate protection for these two objects.”
+"The Salesforce app groups the project tabs in one place. The Job object includes Internship and Professional Role record types, page layouts, compact layouts, and a Path that follows Draft, Open, and Closed. The Job record page uses Dynamic Forms to highlight important fields. I will show the live records and Path next."
 
-## 6:15–8:00 — Declarative automation
+## 4:00-5:30 | Student and job records
 
-**Show:** The Application record-triggered Flow in Flow Builder, then validation rules.
+**Show:** A demo Student record, then an Open Job record and its Path.
 
-**Say:** “When an Application is created, the before-save flow supplies Applied status and today’s date only when those values are blank. Validation rules keep CGPA and match values in range and prevent an Open job without its company and required skills. The trigger handler provides a fallback for defaults if the flow did not set them. We tested those rules and the trigger fallback. A Screen Flow, Scheduled Flow, Scheduled Path, approval process, and notification configuration are not in the deployed solution yet; these must be completed before the declarative automation epic can be marked fully done.”
+**Say:**
 
-## 8:00–10:30 — Apex and platform logic
+"This student record contains academic and placement information such as the college, department, CGPA, and graduation year. Skill records are related to the student, so the matching service can compare the student's skills with a job's requirements. I am keeping personal contact fields off screen for privacy."
 
-**Show:** `ApplicationService`, `SkillMatchingService`, `ApplicationTrigger`, `ApplicationTriggerHandler`, the custom metadata record, invocable action, and Queueable class.
+"This job is open and belongs to a company. It includes required skills and a minimum CGPA. The Path gives staff a visible way to follow the job from draft through open and closed. A validation rule requires the company and required skills before a job can be opened. The rule helps avoid publishing a vacancy that the matching page cannot evaluate properly."
 
-**Say:** “The LWC calls Apex services rather than embedding business rules in the UI. SkillMatchingService normalizes required and recorded skills, deduplicates requirements, calculates a match percentage, and checks CGPA eligibility. ApplicationService rejects invalid IDs, closed jobs, below-threshold CGPA, and duplicate applications before it inserts the application. The trigger is thin and delegates to a handler. A Custom Metadata policy stores the job result cap and minimum match setting. Invocable actions expose submission and score refresh to Flow, and the Queueable recalculates missing scores asynchronously.”
+## 5:30-8:30 | Skill matching page
 
-**Show:** `docs/Deployment_Evidence.md` test summary.
+**Show:** Placements tab. Select a demo student and an Open Job. Pause while results load. Point out matched and missing skills, percentage, and CGPA eligibility.
 
-**Say:** “The latest synchronous Apex run passed 27 of 27 local tests, with 91 percent org-wide Apex coverage. The manifest deployment also succeeded with 94 of 94 metadata components and 25 deployment tests passing. This is strong test coverage, but it is not 100 percent code coverage and does not replace live user acceptance.”
+**Say:**
 
-## 10:30–12:30 — Placement component
+"The Placements page is the main working view for comparing a student with open jobs. I select a student here. The page loads available open roles and evaluates the student's related skills against the job's required skills. The matching logic normalizes skill names so that differences in capitalization do not create false mismatches, and it ignores repeated skill requirements."
 
-**Show:** Placements tab; select a student; show the job-type filter, matched/missing skills, match percentage, CGPA eligibility, no-result/loading behavior, then submit only if the selected pair is new and eligible.
+"For this example, the page shows the skills that match and the skills the student still needs. The percentage is calculated from the distinct required skills: matched skills divided by total required skills. The page also checks whether the student's CGPA meets the minimum required for the job. These are separate pieces of information. A high skill percentage does not make a student eligible if the CGPA requirement is not met."
 
-**Say:** “The placement component reads live Salesforce students, skills, and open jobs. It lets the user filter by job type, see matched and missing skills, and understand CGPA eligibility before applying. It shows loading and empty states, reports errors accessibly, and refreshes its data after a successful application. The server-side service remains the source of truth for eligibility and duplicate prevention. Here I’m applying only to a pair that has not been submitted before.”
+"I can use the job type filter to narrow the list. If there are no suitable records, the component shows an empty state. While information is loading, it shows a loading state; if a server request fails, the page displays an error message. These states help the user understand what the page is doing."
 
-## 12:30–14:00 — Reports and dashboard
+"For this selected pair, the student meets the CGPA requirement and has the skills shown here. I will submit only if this pair has no existing application. The page sends the request to Apex, where the application service checks the records again before creating an application. The browser display is helpful, but the server-side service makes the final eligibility decision."
 
-**Show:** Skill Bridge Application Tracking, Skill Bridge Student Registration, then the two-chart Placement Dashboard.
+## 8:30-10:00 | Application and validation
 
-**Say:** “The application report groups applications by company and includes student, job, status, applied date, and match score. The student report groups registrations by department, and a matrix report compares registration counts by department and graduation year. The dashboard summarizes application counts by company and student registrations by department. These reports and charts are useful for the current demo data. A joined report, dashboard filters/KPIs, and scheduled report subscriptions still need to be added if required by the assigned SkillWallet rubric.”
+**Show:** The newly created Application if you submitted one; otherwise use an existing demo application. Show student, job, status, date, and match percentage.
 
-## 14:00–15:30 — Security and UAT status
+**Say:**
 
-**Show:** Security access matrix and UAT checklist.
+"The Application record connects the student and the job. Its status is Applied, the applied date is populated, and the skill match percentage records the result used for the submission. A before-save record-triggered flow supplies the default status and date when those fields are blank. A trigger handler provides a fallback for default values."
 
-**Say:** “Student, Skill, and Application use Controlled by Parent sharing. Company and Job use private organization-wide defaults with criteria-based access for the deployed project groups. The role hierarchy and coordinator, student specialist, employer specialist, and reviewer permission sets are deployed. I still need to assign approved test users to non-admin profiles and permission sets, then verify both allowed and denied access for each persona. Region-specific access and approval limits also remain to be configured.”
+"The application service rejects a duplicate student and job pair through the application workflow, rejects applications to closed jobs, and checks the minimum CGPA. Validation rules also keep student CGPA, job minimum CGPA, and application match percentages within their expected ranges. I will not create a second application just to demonstrate an error, because this org contains real demo records and the duplicate check is part of the behavior we want to preserve."
 
-## 15:30–16:30 — Repository, deployment, and close
+## 10:00-11:30 | Apex and tests
 
-**Show:** Public GitHub repository, then deployment evidence and the generated accurate PDF.
+**Show:** Apex class list or the architecture document, then deployment evidence.
 
-**Say:** “The source, Salesforce metadata, import guide, security matrix, automation inventory, architecture, UAT plan, and deployment evidence are in the public GitHub repository. The project was deployed using Salesforce CLI and tested in the SkillBridge org. To finish evaluation, I still need to complete the listed security, automation, analytics, and persona UAT items, attach this narrated demo link in SkillWallet, and mark each epic complete only after its evidence is attached. Thank you for reviewing Skill Bridge.”
+**Say:**
 
-This script currently runs about 16 minutes when spoken with the screen pauses. Do not remove the stated gaps until the corresponding org configuration and evidence have been completed.
+"The Lightning component calls Apex services. SkillMatchingService calculates matches and eligibility. ApplicationService validates and creates applications. The trigger delegates work to a handler instead of holding all of the logic inside the trigger itself. Custom Metadata stores matching policy settings. Invocable Apex actions make application submission and score refresh available to Flow, and a Queueable class can refresh missing scores asynchronously."
+
+"The latest synchronous Apex test run passed 27 out of 27 tests and reported 92 percent org-wide Apex coverage. The full project deployment also succeeded with 129 out of 129 components and 25 out of 25 deployment tests passing. The LWC Jest test, ESLint, and Prettier checks also passed. These results show the automated checks passed; they do not replace testing with separate user accounts in Salesforce."
+
+## 11:30-13:30 | Reports and dashboard
+
+**Show:** Application Tracking, Student Registration, Student Year Matrix, then the Placement Dashboard.
+
+**Say:**
+
+"The Application Tracking report groups application records by company and shows the student, job, status, applied date, and skill match percentage. It helps a placement coordinator review which companies have applications and inspect the detail rows behind the totals."
+
+"The Student Registration report groups students by department. The Student Year Matrix report compares registration counts across department and graduation year. A matrix report is useful when a reviewer wants to compare two groupings at the same time."
+
+"The Placement Dashboard has two charts. Applications by Company summarizes application counts, and Student Registrations by Department summarizes student counts. The figures are based on the demo records in this org, so they are examples of how the dashboard works, not business-wide placement statistics. A joined report, dashboard filters, additional KPI components, and scheduled report subscriptions have not been verified as part of this deployment."
+
+## 13:30-14:30 | Security and remaining user checks
+
+**Show:** Security access matrix and role hierarchy metadata or Salesforce Setup if available.
+
+**Say:**
+
+"The project includes a six-role hierarchy, public groups, persona permission sets and permission-set groups. Company and Job use private organization-wide defaults with criteria-based sharing for the project groups. Student, Skill, and Application use Controlled by Parent. Student and employer specialist permissions restrict access to selected fields."
+
+"The permission sets, roles, and sharing metadata are deployed, but I have not completed login-based access checks with separate test users. I still need approved test accounts, non-admin profile assignments, and positive and negative access checks before claiming the security model is fully verified. Region-based rules and approval limits are also not complete."
+
+## 14:30-15:00 | Close
+
+**Show:** GitHub repository and deployment evidence page.
+
+**Say:**
+
+"The source, Salesforce metadata, documentation, data import guide, security matrix, test plan, and deployment evidence are available in the public GitHub repository. Skill Bridge demonstrates the core flow from student skills and open jobs to application tracking and reporting. Some advanced automation, analytics, and user access checks remain. I will attach the narrated demo and the project evidence in SkillWallet, and I will mark each rubric item complete only when its evidence has been checked. Thank you for watching."
+
+## After recording
+
+Watch the saved MP4 once. Check that the narration is audible, no private information is visible, and the report and dashboard pages load in the recording. If the video is shorter than 15 minutes, slow down and leave time for the reviewer to see each screen; do not pad it with silent footage. Upload the MP4 to the SkillWallet project submission and include the GitHub repository link: https://github.com/MahbhuSubhani-shaik/Skill-Bridge.

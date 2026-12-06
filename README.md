@@ -10,19 +10,18 @@ Skill Bridge is a Salesforce student skill-gap analysis and placement management
 - Apex services for normalized skill matching, match percentages, CGPA eligibility, and application validation.
 - An Apex trigger that fills in application status and date when they are blank.
 - Apex unit tests for matching, eligibility, duplicate and invalid applications, closed jobs, and trigger defaults.
-- Two report definitions and a dashboard for application and student-registration tracking.
-- A permission set granting the app's object, field, tab, and Apex access.
+- Three reports, including a student matrix report, and a dashboard for placement activity.
+- Role hierarchy, persona permission sets and groups, private Company/Job sharing defaults, and criteria-based sharing rules.
 
 ## Setup
 
-1. Install Salesforce CLI and authorize a Salesforce development org with `sf org login web --alias SkillBridge`.
-2. Deploy core metadata with `sf project deploy start --manifest manifest/package.xml --target-org SkillBridge` and wait for success.
-3. Deploy the custom report types with `sf project deploy start --manifest manifest/reportTypes.xml --target-org SkillBridge` and wait for success.
-4. Deploy the reports with `sf project deploy start --manifest manifest/reports.xml --target-org SkillBridge` and wait for success.
-5. Deploy the dashboard with `sf project deploy start --manifest manifest/dashboard.xml --target-org SkillBridge`.
-6. Assign the permission set with `sf org assign permset --name Skill_Bridge_User --target-org SkillBridge`. Open the **Skill Bridge** app from the App Launcher and use its **Placements** tab.
-7. Load sample records with `sf apex run --file scripts/apex/seed_demo_data.apex --target-org SkillBridge`.
-8. Run Apex tests with `sf apex run test --test-level RunLocalTests --code-coverage --synchronous --target-org SkillBridge`.
+1. Install Salesforce CLI.
+2. Authorize your Salesforce development org with `sf org login web --alias SkillBridge`.
+3. Deploy the complete package with `sf project deploy start --manifest manifest/package.xml --target-org SkillBridge --test-level RunLocalTests` and wait for success. This manifest includes report types, reports, and the dashboard.
+4. Assign the base permission set with `sf org assign permset --name Skill_Bridge_User --target-org SkillBridge`. Open **Skill Bridge** from the App Launcher and select its **Placements** tab.
+5. Run synchronous Apex tests with `sf apex run test --test-level RunLocalTests --code-coverage --synchronous --target-org SkillBridge`.
+
+The demo-data seed script is intended for a clean development org. Check for existing records and required fields before running it; repeated runs can fail on unique roll numbers or insert duplicates.
 
 Use npm install and npm run test:unit for Lightning Web Component Jest tests. Run npm run lint and npm run prettier:verify for local checks. Apex tests require an authenticated Salesforce org.
 
@@ -37,9 +36,9 @@ Use npm install and npm run test:unit for Lightning Web Component Jest tests. Ru
 
 - [Accurate project documentation (PDF)](docs/Skill_Bridge_Project_Documentation_Accurate.pdf)
 - [Project presentation (PowerPoint)](docs/Skill_Bridge_Project_Presentation.pptx)
-- [Demo video recording script](docs/Skill_Bridge_Demo_Video_Script.md)
+- [15-minute final demo script](docs/Skill_Bridge_Final_Demo_Script.md)
 
-The source includes the Salesforce app, object and field metadata, Apex classes and tests, an application trigger, tabs, reports, dashboard, permission set, demo data script, and the placement-match Lightning component. The latest verified Salesforce org run passed all 18 tests with 91% org-wide Apex coverage.
+The source includes the Salesforce app, data model, Apex classes and tests, flows, role-based security metadata, reports, dashboard, demo data script, and placement-match Lightning component. Latest verification: complete deployment succeeded with 129/129 components and 25/25 deployment tests; a synchronous local Apex run passed 27/27 tests with 92% org-wide coverage. See [deployment evidence](docs/Deployment_Evidence.md) for deployment IDs and earlier runs.
 
 ## Short project description
 
